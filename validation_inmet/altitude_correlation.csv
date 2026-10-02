@@ -1,0 +1,5 @@
+var,error,r,p_value,n_within_10pct,n
+eto,PBIAS (%),0.333,0.097,9,26
+pr,PBIAS (%),0.113,0.583,17,26
+tmax,Bias (°C),0.274,0.175,25,26
+tmin,Bias (°C),0.191,0.35,13,26

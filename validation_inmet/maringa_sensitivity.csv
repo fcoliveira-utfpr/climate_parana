@@ -1,0 +1,10 @@
+scenario,n_municipalities,Thermal Dominance,Water Surplus,Water Deficit,class_changes,table,ZC,tmmn,tmmx,pr,pet,def,ro
+original,400.0,274.0,123.0,3.0,0.0,classes,,,,,,,
+(a) excluding municipalities within 30 km,389.0,263.0,123.0,3.0,0.0,classes,,,,,,,
+(b) local anomaly removed,400.0,274.0,123.0,3.0,0.0,classes,,,,,,,
+original,,,,,,CZ means,7601.0,15.49,27.56,1296.9,1224.09,229.42,302.26
+(a) excluded,,,,,,CZ means,7601.0,15.53,27.61,1298.02,1227.18,230.93,301.8
+(b) corrected,,,,,,CZ means,7601.0,15.69,27.77,1312.94,1241.94,237.0,307.97
+original,,,,,,CZ means,7701.0,14.6,26.63,1442.1,1186.66,159.63,414.31
+(a) excluded,,,,,,CZ means,7701.0,14.67,26.7,1456.05,1194.23,159.46,420.48
+(b) corrected,,,,,,CZ means,7701.0,14.88,26.88,1449.88,1208.1,169.02,410.14
