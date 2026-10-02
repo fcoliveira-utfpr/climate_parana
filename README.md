@@ -19,8 +19,18 @@ The workflow is organized in two complementary stages:
 |---|---|
 | `01_area_of_study.ipynb` | Defines the study area (Paraná state and municipalities), loads climate zone data sources, and produces the summarized dataset used by climate zoning by municipality. |
 | `02_characterization_and_spatial_variability_analysis.ipynb` | Spatial distribution of annual climatic variables by climate zone (ZC), boxplot analysis, hydroclimatic and thermal characterization, Principal Component Analysis (PCA), and mapping of variables by zone. |
-| `03_climate_dominance_classification.ipynb` | Classification of climate dominance per municipality and general descriptive statistics. |
+| `03_climate_dominance_classification.ipynb` | Classification of climate dominance per municipality and general descriptive statistics, plus the analysis of climate zone heterogeneity within municipalities (area share of each CZ, via the GEE Python API). |
 | `04_comparison_with_classical_climate.ipynb` | Comparison between GYGA climate zones and the classical (Köppen) climate classification, including comparative maps and statistical tests. |
+| `05_terraclimate_validation.ipynb` | Validation of TerraClimate against observations. **(i)** Paired monthly validation (2007–2023) against the 26 INMET automatic stations of Paraná: precipitation, maximum and minimum air temperature, and FAO-56 reference evapotranspiration × TerraClimate PET; Bias, PBIAS, MAE, RMSE, r, NSE, Willmott's d, KGE, and Moriasi et al. (2007) classes for the monthly series, monthly climatology, and annual means (Supplementary Figs. S2–S3, Table S2). **(ii)** Local anomaly of TerraClimate around Maringá (inherited from WorldClim) and sensitivity of the dominance classification and CZ statistics (Supplementary Fig. S6). **(iii)** Consistency of the water deficit in the deficit-dominance municipalities (Supplementary Fig. S7). **(iv)** Complementary comparison with the 1991–2020 normals of 34 conventional stations in Paraná and neighboring states (Supplementary Figs. S4–S5, Table S3). The analyses are implemented in the Python modules below and the notebook only runs them and displays the results. |
+
+### Python modules
+
+| Script | Description |
+|---|---|
+| `terraclimate_validation_inmet.py` | Pairs each valid station-month of the INMET asset with the TerraClimate image of the same month (GEE), computes the performance metrics, and produces Figs. S2–S3 and Table S2 (outputs in `validation_inmet/`). |
+| `maringa_anomaly.py` | Maps the local anomaly of TerraClimate around Maringá (residual from a regional background of elevation, latitude and longitude) for TerraClimate, WorldClim v1 and ERA5-Land, and runs the sensitivity test (Fig. S6; outputs in `validation_inmet/`). |
+| `deficit_consistency.py` | Consistency of the water deficit in the three municipalities under deficit-driven dominance (Andirá, Itambaracá, Jardim Olinda): classification margin, dry belt (DEF ≥ 300 mm), ranks in TerraClimate/CHIRPS/ERA5-Land precipitation, annual DEF 1991–2020, monthly climatology, and Thornthwaite–Mather water balance with observed vs. TerraClimate inputs at INMET stations (Fig. S7; outputs in `validation_inmet/`). |
+| `inmet/inmet_para_gee_asset.py` | Converts the daily treated INMET automatic-station data (gaps filled with BR-DWGD, Xavier et al., 2022) into monthly/daily tables with FAO-56 ETo and validity flags, uploaded as the GEE table asset `projects/fcoliveira/assets/inmet_pr_mensal`. Requires the raw daily files, which are not included. |
 
 All notebooks include a "Open in Colab" badge and are designed to run on Google Colab, with dependencies (`geobr`, `geopandas`, `rasterio`, `elevation`, `cartopy`, `matplotlib-scalebar`) installed at runtime.
 
@@ -47,6 +57,11 @@ All notebooks include a "Open in Colab" badge and are designed to run on Google 
 | `dados_concatenados.csv` | Concatenated municipality-level values (e.g., climatic water deficit — `def`) with coordinates, for all Paraná municipalities. |
 | `dados_concatenados_zc.csv` | Same as above, with the corresponding GYGA climate zone (`ZC`) assigned to each municipality. |
 | `pr_classificacoes_climaticas_1991_2020_centroide.csv` | Municipality centroids (1991–2020) with Köppen classification (`KT`, `KT_nome`), thermal regime (`TH`, `TH_nome`), climate dominance (`CM`, `CM_nome`), and assigned GYGA zone (`ZC`), enabling the comparison performed in notebook 04. |
+| `zc_heterogeneity_municipalities.csv` | Area share (%) of each GYGA climate zone within each municipality (predominant CZ, second CZ, number of CZs, and all shares), computed with the GEE Python API in notebook 03 to assess the representativeness of the modal assignment. |
+| `inmet/inmet_pr_mensal.csv` | Monthly series (2007–2023) of the 26 INMET automatic stations of Paraná: PR, ETo, Tmax, Tmin, RH, U2, Rs and pressure, with validity flags per variable (same content as the GEE asset). |
+| `inmet/inmet_pr_estacoes.csv`, `inmet/estacoes_inmet_pr.csv` | Station metadata (INMET code, coordinates, altitude, period and number of valid months). |
+| `validation_inmet/` | Outputs of the validation and of the Maringá analysis (paired station-months, metrics, sensitivity tables and Supplementary Figs. S2, S3, S6). |
+| `supplementary/` | Tables S1–S3 of the Supplementary Material as CSV files. Table S1 (399 municipalities: number in Fig. S1, IBGE code, predominant and second climate zones with their area shares) is distributed only through this folder. |
 
 ## Requirements
 
