@@ -101,7 +101,7 @@ The state of Paraná, in southern Brazil, exhibits pronounced climatic diversity
 
 ## Citation
 
-If you use this code or data, please cite the associated publication (full citation details — journal, volume, DOI — to be added upon publication).
+de Oliveira, F.C., Zanatta, T.V., Serra, G.d.C. et al. Hydroclimatic and thermal characterization of agroclimatic zones in Paraná, Brazil: A municipal-scale analysis. Theor Appl Climatol 158, 23 (2027). https://doi.org/10.1007/s00704-026-06796-6
 
 ## Author
 
